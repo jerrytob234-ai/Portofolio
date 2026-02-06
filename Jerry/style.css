@@ -1,0 +1,50 @@
+/* BODY, HEADER, NAVBAR, CONTAINER, CONTENT, FLIP CARD, SIDEBAR, BUTTON, FOOTER, FADE-IN, RESPONSIVE */
+/* Sama seperti versi sebelumnya */
+
+/* --- TOMBOL NEON HOVER --- */
+button {
+  padding: 10px 15px;
+  border: none;
+  background: #1e90ff;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+button:hover {
+  background: #104e8b;
+  box-shadow: 0 0 15px #1e90ff, 0 0 30px #1e90ff;
+  transform: scale(1.05);
+}
+
+/* --- SIDEBAR LINK NEON --- */
+.sidebar a {
+  display: block;
+  margin: 5px 0;
+  color: #1e90ff;
+  font-weight: bold;
+  transition: all 0.3s;
+  text-shadow: 0 0 0px #1e90ff;
+}
+.sidebar a:hover {
+  color: #ff5733;
+  text-shadow: 0 0 10px #ff5733, 0 0 20px #ff5733;
+}
+
+/* --- ANIMASI WARNA BACKGROUND SECTION --- */
+section {
+  background: white;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 8px;
+  transition: background 0.8s;
+}
+section.active-bg {
+  background: #e6f0ff;
+}
+
+/* --- HEADER SHADOW --- */
+header.header-shadow {
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}

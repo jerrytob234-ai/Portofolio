@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Jerry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER + NAVBAR -->
+  <header>
+    <h1>Jerry</h1>
+    <p>Calon Web Developer</p>
+    <nav class="navbar">
+      <a href="#about" class="nav-link">Tentang</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#contact" class="nav-link">Kontak</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- CONTENT -->
+    <section class="content fade-in" id="about">
+      <h2>Tentang Saya</h2>
+      <p>
+        Saya belajar web development untuk bekerja sebagai developer profesional.
+        Fokus saya adalah HTML, CSS, Flexbox, JavaScript, dan membuat website responsive.
+      </p>
+
+      <h2 id="projects">Projects</h2>
+      <div class="projects">
+        <!-- FLIP CARD 1 -->
+        <div class="flip-card fade-in">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="assets/project1.jpg" alt="Project 1">
+              <h3>Website Company</h3>
+            </div>
+            <div class="flip-card-back">
+              <p>Layout 2 kolom responsive menggunakan Flexbox. Dibuat dengan HTML & CSS murni.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FLIP CARD 2 -->
+        <div class="flip-card fade-in">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="assets/project2.jpg" alt="Project 2">
+              <h3>Portfolio Personal</h3>
+            </div>
+            <div class="flip-card-back">
+              <p>Website interaktif dengan tombol dan alert. Responsive dan modern.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FLIP CARD 3 -->
+        <div class="flip-card fade-in">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="assets/project3.jpg" alt="Project 3">
+              <h3>Blog Sederhana</h3>
+            </div>
+            <div class="flip-card-back">
+              <p>HTML semantik, CSS styling, responsive design. Cocok untuk blog pribadi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="sapa()">Klik Saya</button>
+    </section>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar fade-in" id="contact">
+      <h3>Kontak</h3>
+      <a href="https://github.com/">GitHub</a>
+      <a href="mailto:jerry@example.com">Email</a>
+    </aside>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Jerry</p>
+  </footer>
+
+  <script>
+    alert("Selamat datang di portfolio Jerry!");
+
+    function sapa() {
+      alert("Terima kasih sudah berkunjung!");
+    }
+
+    // Smooth scroll
+    const links = document.querySelectorAll('.nav-link');
+    for (const link of links) {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        target.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
+    // Navbar active, fade-in, header shadow & section dynamic background
+    const sections = document.querySelectorAll('section, aside');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const allSections = document.querySelectorAll('section');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (pageYOffset >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+
+      // Fade-in
+      const faders = document.querySelectorAll('.fade-in');
+      faders.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) {
+          el.classList.add('visible');
+        }
+      });
+
+      // Header shadow
+      const header = document.querySelector('header');
+      if (window.scrollY > 10) {
+        header.classList.add('header-shadow');
+      } else {
+        header.classList.remove('header-shadow');
+      }
+
+      // Section dynamic background
+      allSections.forEach(section => {
+        const top = section.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        if (top < windowHeight / 1.5) {
+          section.classList.add('active-bg');
+        } else {
+          section.classList.remove('active-bg');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
